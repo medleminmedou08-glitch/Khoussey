@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قصي</title>
+  <meta name="theme-color" content="#0e1c42">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icon-192.png" class="logo" alt="">
+      <div><h1>قصي</h1><div class="sub">لاحتساب مواقيت الآليات والأشغال</div></div>
+    </div>
+    <div id="workbar"></div>
+  </header>
+
+  <nav id="nav">
+    <button id="t-time" onclick="setTab('time')">المواقيت</button>
+    <button id="t-fuel" onclick="setTab('fuel')">الوقود</button>
+    <button id="t-report" onclick="setTab('report')">التقارير</button>
+    <button id="t-setup" class="active" onclick="setTab('setup')">الآليات</button>
+  </nav>
+
+  <div id="msg"></div>
+  <main id="view"></main>
+  <div id="print"></div>
+
+  <script src="cordova.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

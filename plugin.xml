@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0" id="kousey-print" version="1.0.0">
+  <name>KouseyPrint</name>
+  <js-module src="www/kprint.js" name="KPrint">
+    <clobbers target="KPrint" />
+  </js-module>
+  <platform name="android">
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="KPrint">
+        <param name="android-package" value="com.kousey.print.KPrint" />
+      </feature>
+    </config-file>
+    <source-file src="src/KPrint.java" target-dir="src/com/kousey/print" />
+  </platform>
+</plugin>
