@@ -1,5 +1,5 @@
 // الشبكة أولاً، والنسخة المخزنة عند انقطاع الإنترنت
-const CACHE="kousey-v5";
+const CACHE="kousey-v7";
 const FILES=["./","index.html","style.css","app.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener("fetch",e=>{

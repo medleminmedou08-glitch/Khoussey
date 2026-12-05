@@ -16,7 +16,7 @@
   --soft-line: #d6deeb;
 }
 
-* { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif; }
+* { box-sizing: border-box; font-family: 'Tajawal', system-ui, 'Noto Sans Arabic', Tahoma, sans-serif; }
 html { font-size: 112.5%; }
 body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.7; padding-bottom: 80px; }
 
@@ -93,3 +93,26 @@ textarea { width: 100%; padding: 10px; border: 2px solid var(--line); border-rad
   #print tr { break-inside: avoid; }
   .sign { display: flex; justify-content: space-between; margin-top: 36px; padding: 0 30px 40px; break-inside: avoid; }
 }
+
+/* افتتاحية: تختفي تلقائياً بعد 3 ثوانٍ، أو باللمس */
+#splash {
+  position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: radial-gradient(circle at 50% 38%, #12508a, #0e1c42 70%); color: #fff; text-align: center; padding: 24px;
+  animation: sp-out 0.5s ease 2.8s forwards;
+}
+#splash img { width: 136px; height: 136px; animation: sp-logo 0.9s cubic-bezier(.2,1.4,.4,1) both; }
+#splash .hello { font-size: 2rem; font-weight: 900; color: #f6d57a; animation: sp-up 0.7s ease 0.6s both; }
+#splash .tag { font-size: 1rem; animation: sp-up 0.7s ease 1s both; }
+#splash .bar { width: 160px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.18); overflow: hidden; margin-top: 10px; }
+#splash .bar i { display: block; height: 100%; background: var(--gold); transform-origin: right; animation: sp-bar 2.5s ease-in-out 0.2s both; }
+@keyframes sp-logo { from { opacity: 0; transform: scale(.4) rotate(-90deg); } to { opacity: 1; transform: none; } }
+@keyframes sp-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes sp-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sp-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { #splash img, #splash .hello, #splash .tag, #splash .bar i { animation: none; } }
+@media print { #splash { display: none !important; } }
+
+/* خط الرقعة للعناوين الترحيبية */
+header h1, #splash .hello, #print h1 { font-family: 'Aref Ruqaa', 'Tajawal', serif; font-weight: 700; }
+header h1 { font-size: 2rem; }
+#splash .hello { font-size: 2.6rem; line-height: 1.8; }
